@@ -77,20 +77,16 @@ jobs:
         run: |
           /usr/bin/ls -alh gradle/build/app/outputs/apk/forkRelease/
 
-      - name: Upload arm64 apk
+      - name: Upload arm64 APK
         uses: actions/upload-artifact@v7
         with:
-          path: gradle/build/app/outputs/apk/forkRelease/app-arm64-v8a-forkRelease.apk
-          name: ${{ env.VERSION_NAME }}-arm64-v8a.apk
+          name: Lloyd-Browser-arm64-v8a
+          path: gradle/build/app/outputs/apk/forkRelease/*arm64*.apk
+          if-no-files-found: error
 
-      - name: Upload armeabi apk
+      - name: Upload all APKs
         uses: actions/upload-artifact@v7
         with:
-          path: gradle/build/app/outputs/apk/forkRelease/app-armeabi-v7a-forkRelease.apk
-          name: ${{ env.VERSION_NAME }}-armeabi-v7a.apk
-
-      - name: Upload x86_64 apk
-        uses: actions/upload-artifact@v7
-        with:
-          path: gradle/build/app/outputs/apk/forkRelease/app-x86_64-forkRelease.apk
-          name: ${{ env.VERSION_NAME }}-x86_64.apk
+          name: Lloyd-Browser-All-APKs
+          path: gradle/build/app/outputs/apk/forkRelease/*.apk
+          if-no-files-found: error
