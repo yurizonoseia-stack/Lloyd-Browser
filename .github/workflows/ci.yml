@@ -32,6 +32,13 @@ jobs:
       - name: Create version name
         run: echo "VERSION_NAME=$(git describe --tags HEAD 2>/dev/null || echo 1.0.0)" >> $GITHUB_ENV
 
+      - name: Fetch android-components submodule
+        run: |
+          if [ ! -f android-components/plugins/publicsuffixlist/settings.gradle ]; then
+            rm -rf android-components
+            git clone --depth 1 https://github.com/akliuxingyuan/android-components.git android-components
+          fi
+
       - name: Patch on the fly
         run: |
           ./automation/iceraven/patch_android_components.sh
