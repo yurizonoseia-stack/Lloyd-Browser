@@ -64,13 +64,14 @@ jobs:
           /usr/bin/ls -alh gradle/build/app/outputs/apk/forkRelease/
 
       - name: Create signed APKs
-        uses: akliuxingyuan/sign-android-release@v2.0.1
-        with:
-          releaseDir: gradle/build/app/outputs/apk/forkRelease/
-          signingKey: ${{ secrets.DEBUG_SIGNING_KEY }}
-          keyAlias: ${{ secrets.DEBUG_ALIAS }}
-          keyStorePassword: ${{ secrets.DEBUG_KEY_STORE_PASSWORD }}
-          keyPassword: ${{ secrets.DEBUG_KEY_PASSWORD }}
+        run: |
+          keytool -genkeypair -v -keystore /tmp/lloyd-debug.jks -storepass android -alias lloyddebug -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Lloyd Browser,O=Lloyd,C=TH"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" /usr/local/lib/android/sdk/build-tools -name apksigner 2>/dev/null | sort -V | tail -n 1)
+          for apk in gradle/build/app/outputs/apk/forkRelease/*.apk; do
+            echo "Signing $apk"
+            "$APKSIGNER" sign --ks /tmp/lloyd-debug.jks --ks-pass pass:android --ks-key-alias lloyddebug --key-pass pass:android --out "$apk.signed" "$apk"
+            mv "$apk.signed" "$apk"
+          done
 
       - name: Debug
         run: |
