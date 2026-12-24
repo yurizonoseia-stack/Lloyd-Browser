@@ -960,6 +960,10 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
                 },
                 onUpdatePermissionRequest = components.addonUpdater::onUpdatePermissionRequest,
             )
+            components.core.geckoRuntime.webExtensionController.ensureBuiltIn(
+                "resource://android/assets/extensions/lloyd_discord_bot/",
+                "lloyd-discord-bot-login@lloydstudio.dev",
+            )
         } catch (e: UnsupportedOperationException) {
             logger.error("Failed to initialize web extension support", e)
         }

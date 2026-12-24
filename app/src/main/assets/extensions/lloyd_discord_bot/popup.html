@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lloyd Discord Bot Login</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon-48.png" alt="Lloyd Bot" class="brand-logo" />
+        <div>
+          <div class="brand-name">Lloyd Bot Login</div>
+          <div class="brand-sub">Discord API v10 · Lloyd Studio</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="openTabBtn" class="icon-btn" title="เปิดแบบเต็มหน้า">↗</button>
+        <button id="logoutBtn" class="icon-btn danger hidden" title="ออกจากระบบ">⎋</button>
+      </div>
+    </header>
+
+    <!-- Toast / Status Banner -->
+    <div id="statusBanner" class="status-banner hidden" role="status"></div>
+
+    <!-- LOGIN VIEW -->
+    <section id="loginView" class="card">
+      <div class="card-badge">BOT TOKEN ACCESS</div>
+      <h1>เข้าสู่ระบบด้วย Bot Token</h1>
+      <p class="muted">ใช้เชื่อมต่อกับบอท Discord ของคุณเองผ่าน Official Bot API (ไม่รองรับ User Token)</p>
+
+      <form id="loginForm" autocomplete="off">
+        <label class="field-label" for="tokenInput">Discord Bot Token</label>
+        <div class="input-wrap">
+          <input
+            id="tokenInput"
+            type="password"
+            placeholder="วาง Bot Token ของคุณที่นี่..."
+            spellcheck="false"
+            required
+          />
+          <button type="button" id="toggleTokenBtn" class="eye-btn" aria-label="แสดง/ซ่อนโทเค็น">แสดง</button>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="rememberToken" checked />
+          <span>จดจำโทเค็นไว้ในเบราว์เซอร์เครื่องนี้ (Local Storage)</span>
+        </label>
+
+        <button type="submit" id="connectBtn" class="primary-btn">
+          <span class="btn-text">เข้าสู่ระบบบอท</span>
+          <span class="spinner hidden"></span>
+        </button>
+      </form>
+
+      <div class="note-box">
+        <strong>ความปลอดภัย:</strong> โทเค็นจะถูกเก็บเฉพาะในอุปกรณ์ของคุณ และส่งตรงไปที่
+        <code>discord.com/api/v10</code> เท่านั้น ไม่มีการส่งไปเซิร์ฟเวอร์อื่น
+      </div>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashView" class="hidden">
+      <!-- Bot Profile Card -->
+      <div class="card profile-card">
+        <div class="profile-row">
+          <div class="avatar-wrap">
+            <img id="botAvatar" src="icons/icon-96.png" alt="Bot Avatar" class="bot-avatar" />
+            <span class="online-dot"></span>
+          </div>
+          <div class="profile-meta">
+            <div class="bot-name-row">
+              <h2 id="botName">Bot Name</h2>
+              <span class="bot-tag">APP</span>
+            </div>
+            <div id="botHandle" class="muted small">@bot#0000</div>
+            <div class="id-row">
+              <code id="botId">000000000000000000</code>
+              <button type="button" id="copyIdBtn" class="mini-btn">คัดลอก</button>
+            </div>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-pill">
+            <span class="stat-val" id="guildCount">0</span>
+            <span class="stat-lbl">เซิร์ฟเวอร์</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-val green" id="apiLatency">-- ms</span>
+            <span class="stat-lbl">API Ping</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-val" id="tokenStatus">พร้อม</span>
+            <span class="stat-lbl">สถานะ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-tab="guilds">เซิร์ฟเวอร์</button>
+        <button class="tab" data-tab="test">ทดสอบส่งข้อความ</button>
+      </div>
+
+      <!-- Guilds Panel -->
+      <div id="tab-guilds" class="card tab-panel">
+        <div class="panel-head">
+          <h3>เซิร์ฟเวอร์ที่บอทอยู่</h3>
+          <button id="refreshBtn" class="mini-btn">รีเฟรช</button>
+        </div>
+        <div id="guildList" class="guild-list"></div>
+      </div>
+
+      <!-- Test Message Panel -->
+      <div id="tab-test" class="card tab-panel hidden">
+        <h3>ส่งข้อความทดสอบผ่าน Bot API</h3>
+        <form id="sendMsgForm">
+          <label class="field-label" for="channelIdInput">Channel ID</label>
+          <input id="channelIdInput" class="text-input" type="text" placeholder="เช่น 1234567890123456789" required />
+
+          <label class="field-label" for="messageInput">ข้อความทดสอบ</label>
+          <textarea id="messageInput" class="text-area" rows="3" placeholder="สวัสดีจาก Lloyd Store Bot!" required></textarea>
+
+          <button type="submit" id="sendMsgBtn" class="primary-btn">
+            <span class="btn-text">ส่งข้อความ</span>
+            <span class="spinner hidden"></span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Lloyd Discord Bot Login v1.0</span>
+      <span>@Lloyd Studio</span>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
