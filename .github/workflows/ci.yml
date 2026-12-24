@@ -48,7 +48,8 @@ jobs:
         run: |
           sed -i 's/Firefox/Lloyd Browser/g' app/src/*/res/values*/*strings.xml
           sed -i '/about_content/s/Mozilla/@Lloyd Studio/' app/src/*/res/values*/*strings.xml
-          python3 -m pip install -q pillow && python3 scripts/rebrand_wordmarks.py
+          python3 -c 'import PIL' 2>/dev/null || python3 -m pip install -q --break-system-packages pillow || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
+          python3 scripts/rebrand_wordmarks.py
           sed -i '/<string name="trackers_blocked_panel_categorical_num_trackers_blocked">/s/%s/%1$s/g; /<string name="trackers_blocked_panel_categorical_num_trackers_blocked">/s/%d/%2$d/g' app/src/*/res/values*/*strings.xml
 
       - name: Setup Gradle
